@@ -1,0 +1,78 @@
+{% extends "base.html" %}
+{% block title %}{{ classroom.name }} - 코드채점{% endblock %}
+{% block content %}
+<span class="eyebrow">Class</span>
+<h1 class="page-title">{{ classroom.name }}</h1>
+<p class="page-sub">참여 코드 <span class="join-code">{{ classroom.join_code }}</span> · 학생 {{ students|length }}명</p>
+
+<div class="card">
+  <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:10px;">
+    <h3 style="margin:0;">성적표</h3>
+    <a href="{{ url_for('export_grades', class_id=classroom.id) }}" class="btn btn-outline btn-sm">CSV 다운로드</a>
+  </div>
+
+  {% if not assigned_problems %}
+    <p class="muted">이 학급에 배정된 문제가 없습니다. 아래에서 문제를 배정해보세요.</p>
+  {% else %}
+  <div style="overflow-x:auto;">
+    <table>
+      <thead>
+        <tr>
+          <th>이름</th>
+          {% for p in assigned_problems %}
+            <th>{{ p.title }}</th>
+          {% endfor %}
+        </tr>
+      </thead>
+      <tbody>
+        {% for s in students %}
+          <tr>
+            <td>{{ s.name }}</td>
+            {% for p in assigned_problems %}
+              {% set sub = grid[s.id][p.id] %}
+              <td class="score-cell">
+                {% if sub %}
+                  <a href="{{ url_for('problem_submissions', problem_id=p.id) }}">{{ sub.final_score if sub.final_score is not none else '-' }}</a>
+                {% else %}
+                  <span class="muted">미제출</span>
+                {% endif %}
+              </td>
+            {% endfor %}
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+  {% endif %}
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h3 style="margin-top:0;">문제 배정</h3>
+    {% if all_problems %}
+    <form method="post" action="{{ url_for('assign_problem', class_id=classroom.id) }}">
+      <label for="problem_id">배정할 문제</label>
+      <select id="problem_id" name="problem_id" required>
+        {% for p in all_problems %}
+          <option value="{{ p.id }}">{{ p.title }}</option>
+        {% endfor %}
+      </select>
+      <button type="submit" class="btn btn-mint btn-sm">이 학급에 배정</button>
+    </form>
+    {% else %}
+      <p class="muted">먼저 <a href="{{ url_for('new_problem') }}">문제를 만들어주세요</a>.</p>
+    {% endif %}
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">학생 명단</h3>
+    {% if students %}
+      {% for s in students %}
+        <div class="card-row"><span>{{ s.name }}</span><span class="muted mono">{{ s.username }}</span></div>
+      {% endfor %}
+    {% else %}
+      <p class="muted">아직 가입한 학생이 없습니다. 참여 코드 <span class="join-code">{{ classroom.join_code }}</span>를 학생들에게 공유하세요.</p>
+    {% endif %}
+  </div>
+</div>
+{% endblock %}

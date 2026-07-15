@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block title %}문제 목록 - 코드채점{% endblock %}
+{% block content %}
+<span class="eyebrow">{{ classroom.name if classroom else '' }}</span>
+<h1 class="page-title">문제 목록</h1>
+<p class="page-sub">제출한 코드는 Gemini AI가 자동으로 채점하고 피드백을 드려요.</p>
+
+{% if not classroom %}
+  <div class="empty-state">아직 학급에 소속되어 있지 않습니다. 관리자에게 문의하세요.</div>
+{% elif not problems %}
+  <div class="empty-state">아직 배정된 문제가 없습니다.</div>
+{% else %}
+  {% for p in problems %}
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:center;">
+        <div>
+          <a href="{{ url_for('problem_detail', problem_id=p.id) }}" style="font-weight:700;font-size:16px;text-decoration:none;">{{ p.title }}</a>
+          <div class="muted">배점 {{ p.max_score }}점</div>
+        </div>
+        <div style="text-align:right;">
+          {% if p.best_submission and p.best_submission.final_score is not none %}
+            <div class="mono" style="font-weight:800;font-size:18px;">{{ p.best_submission.final_score }} / {{ p.max_score }}</div>
+            <div class="muted">최고 점수</div>
+          {% else %}
+            <span class="badge badge-gray">미제출</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}

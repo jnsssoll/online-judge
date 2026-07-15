@@ -1,0 +1,64 @@
+{% extends "base.html" %}
+{% block title %}채점 결과 - 코드채점{% endblock %}
+{% block content %}
+{% set stamp_class = 'stamp-mint' if sub.ai_verdict == '정답' else ('stamp-amber' if sub.ai_verdict == '부분정답' else ('stamp-red' if sub.ai_verdict in ['오답','채점불가'] else 'stamp-gray')) %}
+
+<span class="eyebrow">Result</span>
+<h1 class="page-title">{{ sub.problem.title }}</h1>
+<p class="page-sub">{{ sub.submitted_at.strftime('%Y-%m-%d %H:%M') }} 제출</p>
+
+<div class="card" style="display:flex;gap:28px;align-items:center;flex-wrap:wrap;">
+  <div class="stamp {{ stamp_class }}">
+    <span class="stamp-verdict">{{ sub.ai_verdict or '오류' }}</span>
+    <span class="stamp-score">{{ sub.final_score if sub.final_score is not none else '-' }}</span>
+  </div>
+  <div>
+    {% if sub.teacher_score is not none %}
+      <div class="muted">선생님이 점수를 확인했어요.</div>
+    {% else %}
+      <div class="muted">AI가 자동으로 채점한 결과예요. 선생님이 다시 확인할 수 있어요.</div>
+    {% endif %}
+    {% if sub.teacher_comment %}
+      <p style="margin-top:8px;"><strong>선생님 코멘트:</strong> {{ sub.teacher_comment }}</p>
+    {% endif %}
+  </div>
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0;">채점 근거</h3>
+  <p style="white-space:pre-wrap;">{{ sub.ai_feedback }}</p>
+</div>
+
+<div class="grid-2">
+  <div class="card">
+    <h3 style="margin-top:0;color:var(--mint);">잘한 점</h3>
+    {% if strengths %}
+      <ul class="feedback-list">{% for s in strengths %}<li>{{ s }}</li>{% endfor %}</ul>
+    {% else %}
+      <p class="muted">내용 없음</p>
+    {% endif %}
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0;color:var(--amber);">개선할 점</h3>
+    {% if improvements %}
+      <ul class="feedback-list">{% for i in improvements %}<li>{{ i }}</li>{% endfor %}</ul>
+    {% else %}
+      <p class="muted">내용 없음</p>
+    {% endif %}
+  </div>
+</div>
+
+{% if sub.ai_style_feedback %}
+<div class="card">
+  <h3 style="margin-top:0;">코드 스타일 피드백</h3>
+  <p style="white-space:pre-wrap;">{{ sub.ai_style_feedback }}</p>
+</div>
+{% endif %}
+
+<div class="card">
+  <h3 style="margin-top:0;">제출한 코드</h3>
+  <pre class="code-block">{{ sub.code }}</pre>
+</div>
+
+<a href="{{ url_for('problem_detail', problem_id=sub.problem_id) }}" class="btn btn-outline">다시 제출하기</a>
+{% endblock %}

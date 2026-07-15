@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>{% block title %}코드채점{% endblock %}</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <div class="topbar">
+    <a href="{{ url_for('index') }}" class="brand">
+      <span class="brand-mark">OJ</span>
+      코드채점
+    </a>
+    <nav>
+      {% if current_user %}
+        {% if current_user.role == 'teacher' %}
+          <a href="{{ url_for('teacher_dashboard') }}">대시보드</a>
+        {% else %}
+          <a href="{{ url_for('student_dashboard') }}">문제 목록</a>
+        {% endif %}
+        <span class="user-tag">{{ current_user.name }}</span>
+        <a href="{{ url_for('logout') }}">로그아웃</a>
+      {% else %}
+        <a href="{{ url_for('login') }}">로그인</a>
+      {% endif %}
+    </nav>
+  </div>
+
+  <div class="wrap">
+    {% with messages = get_flashed_messages(with_categories=true) %}
+      {% if messages %}
+        {% for category, message in messages %}
+          <div class="flash flash-{{ category }}">{{ message }}</div>
+        {% endfor %}
+      {% endif %}
+    {% endwith %}
+
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

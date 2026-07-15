@@ -1,0 +1,39 @@
+{% extends "base.html" %}
+{% block title %}새 문제 - 코드채점{% endblock %}
+{% block content %}
+<span class="eyebrow">New problem</span>
+<h1 class="page-title">문제 만들기</h1>
+<p class="page-sub">문제를 저장한 뒤 원하는 학급에 배정할 수 있습니다.</p>
+
+<div class="card">
+  <form method="post">
+    <label for="title">문제 제목</label>
+    <input type="text" id="title" name="title" required placeholder="예: 1부터 N까지의 합 구하기">
+
+    <label for="description">문제 설명</label>
+    <textarea id="description" name="description" rows="6" required placeholder="문제 상황, 입력/출력 형식, 제약 조건 등을 자세히 적어주세요."></textarea>
+
+    <div class="grid-2">
+      <div>
+        <label for="sample_input">예시 입력 (선택)</label>
+        <textarea id="sample_input" name="sample_input" rows="3"></textarea>
+      </div>
+      <div>
+        <label for="sample_output">예시 출력 (선택)</label>
+        <textarea id="sample_output" name="sample_output" rows="3"></textarea>
+      </div>
+    </div>
+
+    <label for="rubric">채점 기준 (선택)</label>
+    <textarea id="rubric" name="rubric" rows="3" placeholder="예: 반복문 사용 여부, 예외 처리, 시간복잡도 등 AI가 참고할 채점 포인트"></textarea>
+
+    <label for="model_answer">모범답안 (선택, 학생에게 공개되지 않음)</label>
+    <textarea id="model_answer" name="model_answer" rows="6" class="code" placeholder="AI 채점 정확도를 높이기 위한 참고용 답안 코드 (학생에게는 보이지 않습니다)"></textarea>
+
+    <label for="max_score">배점</label>
+    <input type="number" id="max_score" name="max_score" value="100" min="1" max="1000" style="max-width:120px;">
+
+    <button type="submit" class="btn btn-primary">문제 저장</button>
+  </form>
+</div>
+{% endblock %}

@@ -1,0 +1,266 @@
+@import url('https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.css');
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;800&display=swap');
+
+:root {
+  --ink: #1B2430;
+  --ink-soft: #2A3547;
+  --paper: #F7F4EC;
+  --paper-raised: #FFFFFF;
+  --line: #DCD5C4;
+  --text: #2A2E35;
+  --text-muted: #6B7280;
+  --mint: #2F9E8F;
+  --mint-bg: #E4F3F0;
+  --amber: #C98A2E;
+  --amber-bg: #FBF0DC;
+  --red: #B14A42;
+  --red-bg: #F7E6E3;
+  --radius: 10px;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: 'Pretendard', -apple-system, sans-serif;
+  background: var(--paper);
+  color: var(--text);
+  line-height: 1.6;
+}
+
+.mono { font-family: 'JetBrains Mono', monospace; }
+
+a { color: var(--ink); }
+
+/* ---------- 헤더 ---------- */
+.topbar {
+  background: var(--ink);
+  color: var(--paper);
+  padding: 0 24px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  height: 60px;
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  font-size: 17px;
+  text-decoration: none;
+  color: var(--paper);
+}
+
+.brand-mark {
+  width: 30px;
+  height: 30px;
+  background: var(--mint);
+  color: var(--ink);
+  border-radius: 6px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  font-weight: 800;
+  transform: rotate(-4deg);
+}
+
+.topbar nav { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+.topbar nav a { color: #C9CEDB; text-decoration: none; }
+.topbar nav a:hover { color: var(--paper); }
+.topbar .user-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  color: var(--mint);
+  border: 1px solid #3A465C;
+  padding: 4px 10px;
+  border-radius: 20px;
+}
+
+/* ---------- 레이아웃 ---------- */
+.wrap {
+  max-width: 980px;
+  margin: 0 auto;
+  padding: 32px 24px 80px;
+}
+
+.page-title {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  font-size: 26px;
+  color: var(--ink);
+  margin: 0 0 6px;
+}
+.page-sub { color: var(--text-muted); margin: 0 0 28px; font-size: 14.5px; }
+
+.eyebrow {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: var(--mint);
+  text-transform: uppercase;
+  font-weight: 600;
+  margin-bottom: 6px;
+  display: block;
+}
+
+/* ---------- 카드 ---------- */
+.card {
+  background: var(--paper-raised);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  padding: 22px 24px;
+  margin-bottom: 18px;
+}
+
+.card-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 14px 0;
+  border-bottom: 1px solid var(--line);
+}
+.card-row:last-child { border-bottom: none; }
+
+.grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; }
+@media (max-width: 760px) { .grid-2 { grid-template-columns: 1fr; } }
+
+/* ---------- 버튼 ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-family: 'Pretendard', sans-serif;
+  font-weight: 600;
+  font-size: 14px;
+  padding: 10px 18px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  cursor: pointer;
+  text-decoration: none;
+  transition: transform 0.08s ease, opacity 0.15s ease;
+}
+.btn:active { transform: scale(0.97); }
+.btn-primary { background: var(--ink); color: var(--paper); }
+.btn-primary:hover { opacity: 0.88; }
+.btn-mint { background: var(--mint); color: #fff; }
+.btn-mint:hover { opacity: 0.88; }
+.btn-outline { background: transparent; border-color: var(--line); color: var(--text); }
+.btn-outline:hover { border-color: var(--ink); }
+.btn-sm { padding: 6px 12px; font-size: 12.5px; }
+
+/* ---------- 폼 ---------- */
+label { display: block; font-size: 13.5px; font-weight: 600; margin-bottom: 5px; color: var(--ink-soft); }
+input[type=text], input[type=password], input[type=number], textarea, select {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  font-family: 'Pretendard', sans-serif;
+  font-size: 14.5px;
+  background: var(--paper-raised);
+  margin-bottom: 16px;
+}
+textarea.code {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13.5px;
+  min-height: 260px;
+  background: var(--ink);
+  color: #E9EDF3;
+  border-color: var(--ink);
+  tab-size: 4;
+}
+input:focus, textarea:focus, select:focus {
+  outline: 2px solid var(--mint);
+  outline-offset: 1px;
+}
+.field-hint { font-size: 12.5px; color: var(--text-muted); margin-top: -12px; margin-bottom: 16px; }
+
+/* ---------- 뱃지 / 채점 도장 ---------- */
+.badge {
+  display: inline-block;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 12px;
+  font-weight: 700;
+  padding: 3px 10px;
+  border-radius: 20px;
+}
+.badge-mint { background: var(--mint-bg); color: var(--mint); }
+.badge-amber { background: var(--amber-bg); color: var(--amber); }
+.badge-red { background: var(--red-bg); color: var(--red); }
+.badge-gray { background: #EEF0F3; color: var(--text-muted); }
+
+.stamp {
+  display: inline-flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 128px;
+  height: 128px;
+  border-radius: 50%;
+  border: 3px solid currentColor;
+  transform: rotate(-7deg);
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  text-align: center;
+  position: relative;
+}
+.stamp::before {
+  content: "";
+  position: absolute;
+  inset: 8px;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  opacity: 0.5;
+}
+.stamp .stamp-verdict { font-size: 17px; letter-spacing: 0.02em; }
+.stamp .stamp-score { font-size: 22px; margin-top: 2px; }
+.stamp-mint { color: var(--mint); }
+.stamp-amber { color: var(--amber); }
+.stamp-red { color: var(--red); }
+.stamp-gray { color: var(--text-muted); }
+
+/* ---------- 표 ---------- */
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 10px 12px; border-bottom: 1px solid var(--line); }
+th { font-family: 'JetBrains Mono', monospace; font-size: 11.5px; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); }
+td.score-cell { font-family: 'JetBrains Mono', monospace; font-weight: 700; text-align: center; }
+
+/* ---------- 플래시 메시지 ---------- */
+.flash { padding: 12px 16px; border-radius: 8px; margin-bottom: 18px; font-size: 14px; }
+.flash-error { background: var(--red-bg); color: var(--red); }
+.flash-success { background: var(--mint-bg); color: var(--mint); }
+
+/* ---------- 기타 ---------- */
+.empty-state {
+  text-align: center;
+  padding: 60px 20px;
+  color: var(--text-muted);
+}
+.join-code {
+  font-family: 'JetBrains Mono', monospace;
+  font-weight: 800;
+  font-size: 15px;
+  background: var(--ink);
+  color: var(--mint);
+  padding: 3px 10px;
+  border-radius: 6px;
+  letter-spacing: 0.05em;
+}
+.muted { color: var(--text-muted); font-size: 13.5px; }
+.feedback-list { margin: 6px 0 0; padding-left: 20px; }
+.feedback-list li { margin-bottom: 4px; }
+pre.code-block {
+  background: var(--ink);
+  color: #E9EDF3;
+  padding: 16px;
+  border-radius: 8px;
+  overflow-x: auto;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 13px;
+}

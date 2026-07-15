@@ -1,0 +1,57 @@
+{% extends "base.html" %}
+{% block title %}{{ problem.title }} - 코드채점{% endblock %}
+{% block content %}
+<span class="eyebrow">Problem</span>
+<h1 class="page-title">{{ problem.title }}</h1>
+<p class="page-sub">배점 {{ problem.max_score }}점</p>
+
+<div class="card">
+  <h3 style="margin-top:0;">문제 설명</h3>
+  <p style="white-space:pre-wrap;">{{ problem.description }}</p>
+
+  {% if problem.sample_input or problem.sample_output %}
+  <div class="grid-2" style="margin-top:16px;">
+    {% if problem.sample_input %}
+    <div>
+      <div class="eyebrow">예시 입력</div>
+      <pre class="code-block">{{ problem.sample_input }}</pre>
+    </div>
+    {% endif %}
+    {% if problem.sample_output %}
+    <div>
+      <div class="eyebrow">예시 출력</div>
+      <pre class="code-block">{{ problem.sample_output }}</pre>
+    </div>
+    {% endif %}
+  </div>
+  {% endif %}
+</div>
+
+<div class="card">
+  <h3 style="margin-top:0;">코드 제출</h3>
+  <form method="post" action="{{ url_for('submit_code', problem_id=problem.id) }}">
+    <textarea name="code" class="code" placeholder="여기에 파이썬 코드를 작성하세요" spellcheck="false"></textarea>
+    <button type="submit" class="btn btn-mint">제출하고 AI 채점받기</button>
+  </form>
+</div>
+
+{% if submissions %}
+<div class="card">
+  <h3 style="margin-top:0;">내 제출 기록</h3>
+  {% for s in submissions %}
+    <div class="card-row">
+      <div>
+        <span class="muted">{{ s.submitted_at.strftime('%Y-%m-%d %H:%M') }}</span>
+      </div>
+      <div style="display:flex;align-items:center;gap:10px;">
+        {% if s.final_score is not none %}<span class="mono" style="font-weight:700;">{{ s.final_score }}점</span>{% endif %}
+        {% if s.ai_verdict == '정답' %}<span class="badge badge-mint">{{ s.ai_verdict }}</span>
+        {% elif s.ai_verdict == '부분정답' %}<span class="badge badge-amber">{{ s.ai_verdict }}</span>
+        {% elif s.ai_verdict %}<span class="badge badge-red">{{ s.ai_verdict }}</span>{% endif %}
+        <a href="{{ url_for('submission_result', sub_id=s.id) }}" class="btn btn-outline btn-sm">결과 보기</a>
+      </div>
+    </div>
+  {% endfor %}
+</div>
+{% endif %}
+{% endblock %}

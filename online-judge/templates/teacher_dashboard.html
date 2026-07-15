@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+{% block title %}교사 대시보드 - 코드채점{% endblock %}
+{% block content %}
+<span class="eyebrow">Teacher dashboard</span>
+<h1 class="page-title">안녕하세요, {{ current_user.name }} 선생님</h1>
+<p class="page-sub">학급을 만들고 문제를 출제한 뒤, 학급에 배정하세요.</p>
+
+<div class="grid-2">
+  <div class="card">
+    <h3 style="margin-top:0;">내 학급</h3>
+    {% if classes %}
+      {% for c in classes %}
+        <div class="card-row">
+          <div>
+            <a href="{{ url_for('class_detail', class_id=c.id) }}" style="font-weight:600;text-decoration:none;">{{ c.name }}</a>
+            <div class="muted">참여 코드: <span class="join-code">{{ c.join_code }}</span></div>
+          </div>
+          <a href="{{ url_for('class_detail', class_id=c.id) }}" class="btn btn-outline btn-sm">보기</a>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="muted">아직 만든 학급이 없습니다.</p>
+    {% endif %}
+
+    <form method="post" action="{{ url_for('new_class') }}" style="margin-top:16px;">
+      <label for="name">새 학급 이름</label>
+      <input type="text" id="name" name="name" placeholder="예: 2학년 3반" required>
+      <button type="submit" class="btn btn-primary btn-sm">학급 만들기</button>
+    </form>
+  </div>
+
+  <div class="card">
+    <h3 style="margin-top:0;">내 문제</h3>
+    {% if problems %}
+      {% for p in problems %}
+        <div class="card-row">
+          <div>
+            <a href="{{ url_for('problem_submissions', problem_id=p.id) }}" style="font-weight:600;text-decoration:none;">{{ p.title }}</a>
+            <div class="muted">배점 {{ p.max_score }}점 · 제출 {{ p.submissions|length }}건</div>
+          </div>
+          <a href="{{ url_for('problem_submissions', problem_id=p.id) }}" class="btn btn-outline btn-sm">채점 현황</a>
+        </div>
+      {% endfor %}
+    {% else %}
+      <p class="muted">아직 만든 문제가 없습니다.</p>
+    {% endif %}
+    <a href="{{ url_for('new_problem') }}" class="btn btn-primary btn-sm" style="margin-top:16px;">+ 새 문제 만들기</a>
+  </div>
+</div>
+{% endblock %}

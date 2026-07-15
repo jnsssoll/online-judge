@@ -1,0 +1,22 @@
+services:
+  - type: web
+    name: online-judge
+    runtime: python
+    plan: free
+    buildCommand: "pip install -r requirements.txt"
+    startCommand: "gunicorn app:app"
+    envVars:
+      - key: GEMINI_API_KEY
+        sync: false
+      - key: GEMINI_MODEL
+        value: gemini-flash-latest
+      - key: SECRET_KEY
+        generateValue: true
+      - key: DATABASE_URL
+        fromDatabase:
+          name: online-judge-db
+          property: connectionString
+
+databases:
+  - name: online-judge-db
+    plan: free

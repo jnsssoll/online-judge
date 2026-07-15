@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block title %}{{ problem.title }} - 채점 현황{% endblock %}
+{% block content %}
+<span class="eyebrow">Submissions</span>
+<h1 class="page-title">{{ problem.title }}</h1>
+<p class="page-sub">배점 {{ problem.max_score }}점 · 제출 {{ submissions|length }}건 · AI가 채점한 점수는 아래에서 직접 수정할 수 있습니다.</p>
+
+{% if not submissions %}
+  <div class="empty-state">아직 제출한 학생이 없습니다.</div>
+{% else %}
+  {% for sub in submissions %}
+    <div class="card">
+      <div style="display:flex;justify-content:space-between;align-items:flex-start;">
+        <div>
+          <div style="font-weight:700;">{{ sub.student.name }} <span class="muted mono">{{ sub.student.username }}</span></div>
+          <div class="muted">{{ sub.submitted_at.strftime('%Y-%m-%d %H:%M') }}</div>
+        </div>
+        <div>
+          {% if sub.ai_verdict == '정답' %}<span class="badge badge-mint">{{ sub.ai_verdict }}</span>
+          {% elif sub.ai_verdict == '부분정답' %}<span class="badge badge-amber">{{ sub.ai_verdict }}</span>
+          {% elif sub.ai_verdict in ['오답','채점불가'] %}<span class="badge badge-red">{{ sub.ai_verdict }}</span>
+          {% else %}<span class="badge badge-gray">{{ sub.ai_verdict or '오류' }}</span>{% endif %}
+        </div>
+      </div>
+
+      <details style="margin-top:12px;">
+        <summary style="cursor:pointer;font-size:13.5px;color:var(--text-muted);">제출 코드 보기</summary>
+        <pre class="code-block">{{ sub.code }}</pre>
+      </details>
+
+      <p style="margin:12px 0 4px;font-size:14px;"><strong>AI 채점 근거:</strong> {{ sub.ai_feedback }}</p>
+
+      <form method="post" action="{{ url_for('override_score', sub_id=sub.id) }}" style="margin-top:14px;display:flex;gap:10px;align-items:flex-end;flex-wrap:wrap;">
+        <div style="min-width:120px;">
+          <label>AI 점수 → 최종 점수</label>
+          <input type="number" name="teacher_score" value="{{ sub.teacher_score if sub.teacher_score is not none else sub.ai_score }}" min="0" max="{{ problem.max_score }}" style="margin-bottom:0;">
+        </div>
+        <div style="flex:1;min-width:200px;">
+          <label>교사 코멘트 (선택)</label>
+          <input type="text" name="teacher_comment" value="{{ sub.teacher_comment or '' }}" style="margin-bottom:0;">
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm">저장</button>
+      </form>
+    </div>
+  {% endfor %}
+{% endif %}
+{% endblock %}
